@@ -1,0 +1,96 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "tauxservices",
+  "position": {
+    "x": 730,
+    "y": 506,
+    "z": 13000,
+    "width": 680,
+    "height": 254,
+    "tabOrder": 13000
+  },
+  "visual": {
+    "visualType": "barChart",
+    "drillFilterOtherVisuals": false,
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DIM_SERVICE"
+                    }
+                  },
+                  "Property": "Service"
+                }
+              },
+              "queryRef": "DIM_SERVICE.Service",
+              "nativeQueryRef": "Service",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Taux de résultats anormaux"
+                }
+              },
+              "queryRef": "_Mesures.Taux de résultats anormaux",
+              "nativeQueryRef": "Taux de résultats anormaux"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Mesures"
+                  }
+                },
+                "Property": "Taux de résultats anormaux"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Résultats anormaux par service demandeur'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

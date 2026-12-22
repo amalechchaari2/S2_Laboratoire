@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "carteexamens",
+  "position": {
+    "x": 28,
+    "y": 112,
+    "z": 5000,
+    "width": 265,
+    "height": 103,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "card",
+    "drillFilterOtherVisuals": false,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Examens"
+                }
+              },
+              "queryRef": "_Mesures.Examens",
+              "nativeQueryRef": "Examens"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

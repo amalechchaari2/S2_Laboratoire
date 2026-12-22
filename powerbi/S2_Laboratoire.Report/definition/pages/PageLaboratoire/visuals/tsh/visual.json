@@ -1,0 +1,119 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "tsh",
+  "position": {
+    "x": 28,
+    "y": 776,
+    "z": 14000,
+    "width": 686,
+    "height": 203,
+    "tabOrder": 14000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": false,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DIM_DATE"
+                    }
+                  },
+                  "Property": "Période TSH"
+                }
+              },
+              "queryRef": "DIM_DATE.Période TSH",
+              "nativeQueryRef": "Période TSH"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Examens TSH"
+                }
+              },
+              "queryRef": "_Mesures.Examens TSH",
+              "nativeQueryRef": "Examens TSH"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Délai moyen TSH"
+                }
+              },
+              "queryRef": "_Mesures.Délai moyen TSH",
+              "nativeQueryRef": "Délai moyen TSH"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Part dans le délai TSH"
+                }
+              },
+              "queryRef": "_Mesures.Part dans le délai TSH",
+              "nativeQueryRef": "Part dans le délai TSH"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DIM_DATE"
+                  }
+                },
+                "Property": "Période TSH"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'TSH · Avant et depuis le passage en interne'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
