@@ -1,0 +1,96 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "retards",
+  "position": {
+    "x": 28,
+    "y": 506,
+    "z": 12000,
+    "width": 686,
+    "height": 254,
+    "tabOrder": 12000
+  },
+  "visual": {
+    "visualType": "barChart",
+    "drillFilterOtherVisuals": false,
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DIM_EXAMEN"
+                    }
+                  },
+                  "Property": "Famille"
+                }
+              },
+              "queryRef": "DIM_EXAMEN.Famille",
+              "nativeQueryRef": "Famille",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Part hors délai"
+                }
+              },
+              "queryRef": "_Mesures.Part hors délai",
+              "nativeQueryRef": "Part hors délai"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Mesures"
+                  }
+                },
+                "Property": "Part hors délai"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Retards par famille d’examens'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

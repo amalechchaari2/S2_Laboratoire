@@ -1,0 +1,11 @@
+code_examen;libelle;famille;lieu_realisation;tarif_mad
+GLY;Glycémie;Biochimie;Interne;40
+CREA;Créatinine;Biochimie;Interne;50
+IONO;Ionogramme sanguin;Biochimie;Interne;70
+CRP;Protéine C réactive;Biochimie;Interne;90
+HBA1C;Hémoglobine glyquée;Biochimie;Interne;120
+NFS;Numération formule sanguine;Hématologie;Interne;80
+TP;Taux de prothrombine;Hématologie;Interne;60
+TSH;TSH;Hormonologie;Sous-traité;150
+ECBU;Examen cytobactériologique des urines;Microbiologie;Interne;110
+HEMOC;Hémoculture;Microbiologie;Sous-traité;200

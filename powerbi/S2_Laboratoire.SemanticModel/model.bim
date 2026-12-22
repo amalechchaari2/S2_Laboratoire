@@ -1,0 +1,474 @@
+{
+  "name": "S2_Laboratoire",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "fr-FR",
+    "sourceQueryCulture": "fr-FR",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "ServeurLabo",
+        "kind": "m",
+        "expression": "\"localhost\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      }
+    ],
+    "tables": [
+      {
+        "name": "DIM_DATE",
+        "columns": [
+          {
+            "name": "cle_date",
+            "sourceColumn": "cle_date",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "0"
+          },
+          {
+            "name": "Date de prélèvement",
+            "sourceColumn": "date_complete",
+            "dataType": "dateTime",
+            "summarizeBy": "none",
+            "isKey": true,
+            "formatString": "dd/MM/yyyy",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ]
+          },
+          {
+            "name": "Année",
+            "sourceColumn": "annee",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "Trimestre",
+            "sourceColumn": "trimestre",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "formatString": "\"T\"0"
+          },
+          {
+            "name": "Ordre du mois",
+            "sourceColumn": "mois",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Mois",
+            "sourceColumn": "libelle_mois",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "sortByColumn": "Ordre du mois"
+          },
+          {
+            "name": "Période TSH",
+            "sourceColumn": "periode_tsh",
+            "dataType": "string",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DIM_DATE",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Sql.Database(ServeurLabo, \"LaboDW\"),\n    Table = Source{[Schema=\"dbo\",Item=\"DIM_DATE\"]}[Data],\n    Période = Table.AddColumn(Table, \"periode_tsh\", each if Date.From([date_complete]) < #date(2025, 6, 1) then \"Avant le 01/06/2025\" else \"Depuis le 01/06/2025\", type text)",
+                "in",
+                "    Période"
+              ]
+            }
+          }
+        ],
+        "dataCategory": "Time",
+        "hierarchies": [
+          {
+            "name": "Calendrier",
+            "levels": [
+              {
+                "name": "Année",
+                "column": "Année",
+                "ordinal": 0
+              },
+              {
+                "name": "Trimestre",
+                "column": "Trimestre",
+                "ordinal": 1
+              },
+              {
+                "name": "Mois",
+                "column": "Mois",
+                "ordinal": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "DIM_EXAMEN",
+        "columns": [
+          {
+            "name": "cle_examen",
+            "sourceColumn": "cle_examen",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "0"
+          },
+          {
+            "name": "Code examen",
+            "sourceColumn": "code_examen",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Examen",
+            "sourceColumn": "libelle",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Famille",
+            "sourceColumn": "famille",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Lieu de réalisation",
+            "sourceColumn": "lieu_realisation",
+            "dataType": "string",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DIM_EXAMEN",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Sql.Database(ServeurLabo, \"LaboDW\"),\n    Table = Source{[Schema=\"dbo\",Item=\"DIM_EXAMEN\"]}[Data]",
+                "in",
+                "    Table"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DIM_SERVICE",
+        "columns": [
+          {
+            "name": "cle_service",
+            "sourceColumn": "cle_service",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "0"
+          },
+          {
+            "name": "Service",
+            "sourceColumn": "libelle",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Pôle",
+            "sourceColumn": "pole",
+            "dataType": "string",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DIM_SERVICE",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Sql.Database(ServeurLabo, \"LaboDW\"),\n    Table = Source{[Schema=\"dbo\",Item=\"DIM_SERVICE\"]}[Data]",
+                "in",
+                "    Table"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DIM_PRIORITE",
+        "columns": [
+          {
+            "name": "cle_priorite",
+            "sourceColumn": "cle_priorite",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "0"
+          },
+          {
+            "name": "Priorité",
+            "sourceColumn": "libelle",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Délai cible (h)",
+            "sourceColumn": "delai_cible_h",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DIM_PRIORITE",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Sql.Database(ServeurLabo, \"LaboDW\"),\n    Table = Source{[Schema=\"dbo\",Item=\"DIM_PRIORITE\"]}[Data]",
+                "in",
+                "    Table"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "FAIT_EXAMEN",
+        "columns": [
+          {
+            "name": "Demande",
+            "sourceColumn": "num_demande",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "cle_date",
+            "sourceColumn": "cle_date",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "0"
+          },
+          {
+            "name": "cle_examen",
+            "sourceColumn": "cle_examen",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "0"
+          },
+          {
+            "name": "cle_service",
+            "sourceColumn": "cle_service",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "0"
+          },
+          {
+            "name": "cle_priorite",
+            "sourceColumn": "cle_priorite",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "0"
+          },
+          {
+            "name": "Montant source",
+            "sourceColumn": "montant_mad",
+            "dataType": "decimal",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Délai source",
+            "sourceColumn": "delai_rendu_h",
+            "dataType": "double",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Résultat anormal",
+            "sourceColumn": "resultat_anormal",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Dans le délai",
+            "sourceColumn": "dans_delai",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FAIT_EXAMEN",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Sql.Database(ServeurLabo, \"LaboDW\"),\n    Table = Source{[Schema=\"dbo\",Item=\"FAIT_EXAMEN\"]}[Data]",
+                "in",
+                "    Table"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "_Mesures",
+        "columns": [
+          {
+            "name": "Support",
+            "dataType": "int64",
+            "sourceColumn": "[Support]",
+            "type": "calculatedTableColumn",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "_Mesures",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "ROW(\"Support\", 1)"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Examens",
+            "expression": "COUNTROWS('FAIT_EXAMEN')",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Montant facturé",
+            "expression": "SUM('FAIT_EXAMEN'[Montant source])",
+            "formatString": "#,0.00 \"MAD\""
+          },
+          {
+            "name": "Délai moyen",
+            "expression": "AVERAGE('FAIT_EXAMEN'[Délai source])",
+            "formatString": "0.00 \"h\""
+          },
+          {
+            "name": "Part dans le délai",
+            "expression": "DIVIDE(SUM('FAIT_EXAMEN'[Dans le délai]), [Examens])",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Part hors délai",
+            "expression": "IF(NOT ISBLANK([Examens]), 1 - [Part dans le délai])",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Taux de résultats anormaux",
+            "expression": "DIVIDE(SUM('FAIT_EXAMEN'[Résultat anormal]), [Examens])",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Examens N-1",
+            "expression": "CALCULATE([Examens], SAMEPERIODLASTYEAR('DIM_DATE'[Date de prélèvement]))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Évolution des examens",
+            "expression": "DIVIDE([Examens] - [Examens N-1], [Examens N-1])",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Montant facturé N-1",
+            "expression": "CALCULATE([Montant facturé], SAMEPERIODLASTYEAR('DIM_DATE'[Date de prélèvement]))",
+            "formatString": "#,0.00 \"MAD\""
+          },
+          {
+            "name": "Évolution du montant",
+            "expression": "DIVIDE([Montant facturé] - [Montant facturé N-1], [Montant facturé N-1])",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Examens TSH",
+            "expression": "CALCULATE([Examens], KEEPFILTERS(DIM_EXAMEN[Code examen] = \"TSH\"))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Délai moyen TSH",
+            "expression": "CALCULATE([Délai moyen], KEEPFILTERS(DIM_EXAMEN[Code examen] = \"TSH\"))",
+            "formatString": "0.00 \"h\""
+          },
+          {
+            "name": "Part dans le délai TSH",
+            "expression": "CALCULATE([Part dans le délai], KEEPFILTERS(DIM_EXAMEN[Code examen] = \"TSH\"))",
+            "formatString": "0.00%"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "e055c0b6-d206-46bc-aa01-99f4fa0c8292",
+        "fromTable": "FAIT_EXAMEN",
+        "fromColumn": "cle_date",
+        "fromCardinality": "many",
+        "toTable": "DIM_DATE",
+        "toColumn": "cle_date",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "87e0e267-9738-42b9-985a-2022990bb25e",
+        "fromTable": "FAIT_EXAMEN",
+        "fromColumn": "cle_examen",
+        "fromCardinality": "many",
+        "toTable": "DIM_EXAMEN",
+        "toColumn": "cle_examen",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "c2ea84e8-1ac7-4fc3-bd66-23590db66c35",
+        "fromTable": "FAIT_EXAMEN",
+        "fromColumn": "cle_service",
+        "fromCardinality": "many",
+        "toTable": "DIM_SERVICE",
+        "toColumn": "cle_service",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "7090f138-ba94-45d9-91bb-67ef400bb5cc",
+        "fromTable": "FAIT_EXAMEN",
+        "fromColumn": "cle_priorite",
+        "fromCardinality": "many",
+        "toTable": "DIM_PRIORITE",
+        "toColumn": "cle_priorite",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      }
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "cartedelai",
+  "position": {
+    "x": 586,
+    "y": 112,
+    "z": 7000,
+    "width": 265,
+    "height": 103,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "card",
+    "drillFilterOtherVisuals": false,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Délai moyen"
+                }
+              },
+              "queryRef": "_Mesures.Délai moyen",
+              "nativeQueryRef": "Délai moyen"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
