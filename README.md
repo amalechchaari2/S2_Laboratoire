@@ -12,9 +12,9 @@ Projet M357 d’Amal Ech-Chaari, Wissal Sendoussi et Aya Abrihmati sur l’activ
 
 | Membre | Responsabilité | Suivi |
 | --- | --- | --- |
-| Amal Ech-Chaari | Modélisation en étoile et grain de la table de faits | [Tâche 1](https://github.com/amalechchaari2/S2_Laboratoire/issues/1) |
-| Wissal Sendoussi | Profilage, chargement SQL et contrôles | [Tâche 2](https://github.com/amalechchaari2/S2_Laboratoire/issues/2) |
-| Aya Abrihmati | Restitution, indicateurs et vérifications Power BI | [Tâche 3](https://github.com/amalechchaari2/S2_Laboratoire/issues/3) |
+| Amal Ech-Chaari | [Modélisation en étoile et grain de la table de faits](docs/modele-etoile.md) | [Tâche 1](https://github.com/amalechchaari2/S2_Laboratoire/issues/1) |
+| Wissal Sendoussi | [Profilage, chargement SQL et contrôles](sql/03_LaboDW_verifications.sql) | [Tâche 2](https://github.com/amalechchaari2/S2_Laboratoire/issues/2) |
+| Aya Abrihmati | [Restitution, indicateurs et vérifications Power BI](docs/verification-power-bi.md) | [Tâche 3](https://github.com/amalechchaari2/S2_Laboratoire/issues/3) |
 
 ## Documents
 
